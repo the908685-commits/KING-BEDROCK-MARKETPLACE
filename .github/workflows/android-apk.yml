@@ -38,6 +38,22 @@ jobs:
           fi
           echo "PROJECT_DIR=$PROJECT_DIR" >> "$GITHUB_ENV"
 
+      - name: Fix product photo URLs
+        run: |
+          python3 - <<'PY'
+          import os
+          from pathlib import Path
+          p = Path(os.environ["PROJECT_DIR"]) / "app/src/main/assets/index.html"
+          s = p.read_text()
+          old_base = "IMG='https://raw.githubusercontent.com/the908685-commits/KING-BEDROCK-MARKETPLACE/main/bedrock_marketplace/images/'"
+          old_path = "IMG+p.thumb.split('/').pop()"
+          if old_base not in s or old_path not in s:
+              raise SystemExit("Expected photo URL code was not found; refusing to build an unchanged APK.")
+          s = s.replace(old_base, "IMG='https://bedrock-db.dev'")
+          s = s.replace(old_path, "IMG+p.thumb")
+          p.write_text(s)
+          print("Updated image URLs to use each product's original /img/... path.")
+
       - name: Build debug APK
         run: gradle -p "$PROJECT_DIR" --no-daemon assembleDebug
 
