@@ -49,8 +49,9 @@ jobs:
         run: |
           python3 - <<'PY'
           from pathlib import Path
+          import os
           import xml.etree.ElementTree as ET
-          root = Path("$PROJECT_DIR")
+          root = Path(os.environ["PROJECT_DIR"])
           manifest = root / "app/src/main/AndroidManifest.xml"
           tree = ET.parse(manifest)
           android = "{http://schemas.android.com/apk/res/android}"
