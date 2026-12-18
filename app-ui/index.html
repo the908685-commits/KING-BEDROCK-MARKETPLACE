@@ -28,6 +28,65 @@ main{padding:10px 14px 100px;max-width:1100px;margin:auto}.toolbar{display:flex;
 footer{position:fixed;bottom:0;left:0;right:0;z-index:4;background:#07110ff2;border-top:1px solid var(--line);padding:9px 15px calc(9px + env(safe-area-inset-bottom));display:flex;justify-content:space-between;color:#8da69a;font-size:9px}body.light footer{background:#f5fff8f2}footer b{color:#bff5d7}body.light footer b{color:#17623d}
 .no-motion *,body.no-motion *{animation:none!important;transition:none!important;scroll-behavior:auto!important}
 @keyframes spin{to{transform:rotate(360deg)}}@keyframes rise{from{opacity:0;transform:translateY(9px)}to{opacity:1;transform:translateY(0)}}@keyframes slideup{from{transform:translateY(35px);opacity:.6}to{transform:translateY(0);opacity:1}}@keyframes fade{from{opacity:0}to{opacity:1}}@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
+/* Phone-fit compact layout */
+@media(max-width:480px){
+ body{font-size:12px}
+ header{padding:8px 10px 7px}
+ .topline{gap:7px}
+ .brand{gap:7px}
+ .brandmark{width:36px;height:36px}
+ .brand h1{font-size:12px;letter-spacing:.1px}
+ .brand small{font-size:8px;letter-spacing:1.1px;margin-top:3px}
+ .iconbtn{width:34px;height:34px;border-radius:10px;font-size:16px}
+ .searchrow{gap:6px;margin-top:8px}
+ .searchbox input{padding:9px 32px 9px 10px;border-radius:10px;font-size:12px}
+ #clearSearch{top:2px;right:3px}
+ .quick{gap:5px;padding:7px 10px 1px}
+ .quick button{padding:6px 8px;font-size:9px}
+ nav{gap:5px;padding:7px 10px 3px}
+ .chip{padding:6px 9px;font-size:10px}
+ main{padding:7px 9px 78px}
+ .toolbar{margin:5px 0 8px;gap:5px}
+ .summary strong{font-size:12px}
+ .summary span{font-size:9px}
+ .sort{max-width:118px;padding:7px;font-size:9px}
+ .grid{gap:7px}
+ .grid.compact{gap:5px}
+ .card{border-radius:11px}
+ .thumb{height:108px;padding:5px}
+ .kind{left:5px;top:5px;padding:3px 5px;font-size:7px}
+ .saveMini{right:5px;top:5px;width:25px;height:25px;font-size:13px}
+ .info{padding:7px}
+ .title{font-size:10px;line-height:1.25;min-height:25px}
+ .creator{font-size:8px;margin-top:3px}
+ .actions{gap:4px;margin-top:6px}
+ .btn{padding:7px 5px;font-size:9px;border-radius:7px}
+ #more{margin:10px 0;padding:10px;font-size:11px}
+ footer{padding:7px 10px calc(7px + env(safe-area-inset-bottom));font-size:8px}
+ .sheet{max-height:90vh;padding:10px 12px calc(18px + env(safe-area-inset-bottom));border-radius:17px 17px 0 0}
+ .sheet h2{font-size:15px}
+ .hero{height:190px;margin-top:9px;padding:7px}
+ .meta{font-size:10px;margin:8px 2px}
+ .gallery img{height:72px;width:96px}
+ .sheetbuttons .btn{padding:10px 6px}
+ .panel{max-height:90vh;padding:11px 12px calc(18px + env(safe-area-inset-bottom));border-radius:17px 17px 0 0}
+ .paneltop h2{font-size:16px}
+ .setting{padding:9px;margin:7px 0;gap:8px}
+ .setting strong{font-size:11px}
+ .setting small{font-size:9px}
+ .setting select{font-size:10px;padding:7px;max-width:125px}
+ .panel-actions{gap:6px;margin-top:9px}
+ .panel-actions .btn{padding:9px 5px}
+}
+@media(max-width:360px){
+ .brand h1{font-size:10px}
+ .brandmark{width:32px;height:32px}
+ .thumb{height:94px}
+ .info{padding:6px}
+ .title{font-size:9px}
+ .chip{padding:6px 8px;font-size:9px}
+ .sort{max-width:105px}
+}
 @media(min-width:560px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}.thumb{height:175px}main{padding-left:20px;padding-right:20px}}@media(min-width:850px){.grid{grid-template-columns:repeat(4,minmax(0,1fr))}header{padding-left:max(18px,calc((100% - 1060px)/2));padding-right:max(18px,calc((100% - 1060px)/2))}.quick,nav{justify-content:center}}
 </style>
 </head>
