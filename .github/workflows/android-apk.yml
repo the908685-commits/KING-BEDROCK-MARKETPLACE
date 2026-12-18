@@ -6,6 +6,7 @@ on:
     paths:
       - "KING_BEDROCK_MARKETPLACE_ANDROID_PROJECT.zip"
       - ".github/workflows/android-apk.yml"
+      - ".github/workflows/rebuild.trigger"
 
 permissions:
   contents: read
